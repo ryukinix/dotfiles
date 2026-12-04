@@ -211,6 +211,8 @@ function tmux_should_start() {
         echo no
     elif [[ ! -z "$TERMUX_VERSION" ]]; then
         echo no
+    elif [[ ! -z "$HC_TERMINAL_ID" ]]; then # avoid to open tmux over herdr
+        echo no
     else
         echo yes
     fi
